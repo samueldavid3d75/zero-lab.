@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZERO LAB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#06111f;color:#00eaff;font-family:monospace}
+header,section{background:#0c2035;border:1px solid #00eaff;border-radius:12px;padding:20px;margin-bottom:18px}
+header{text-align:center;box-shadow:0 0 15px #00eaff}
+h1{text-shadow:0 0 15px #00eaff}
+button{background:#00eaff;color:#06111f;border:0;padding:13px;margin:5px;border-radius:6px;font-weight:bold}
+.modulo{display:none}
+.terminal{background:#000;color:#00ff80;padding:15px;border-radius:8px;line-height:1.8;overflow-wrap:anywhere}
+input{width:100%;padding:12px;margin-top:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>ZERO LAB</h1>
+<p>LABORATORIO DE CIBERSEGURIDAD</p>
+<p>APRENDE - PRACTICA - PROTEGE</p>
+</header>
+
+<section id="inicio">
+<h2>MENU PRINCIPAL</h2>
+<p>Bienvenido a ZERO LAB.</p>
+<button onclick="mostrar('redes')">REDES</button>
+<button onclick="mostrar('linux')">LINUX</button>
+<button onclick="mostrar('seguridad')">SEGURIDAD</button>
+<button onclick="mostrar('terminal')">TERMINAL</button>
+</section>
+
+<section id="redes" class="modulo">
+<h2>MODULO DE REDES</h2>
+<h3>¿Que es una red?</h3>
+<p>Es un conjunto de dispositivos que se comunican y comparten informacion.</p>
+<h3>¿Que es una IP?</h3>
+<p>Es una direccion que identifica un dispositivo dentro de una red.</p>
+<h3>¿Que es WiFi?</h3>
+<p>Es una tecnologia de conexion inalambrica.</p>
+<h3>¿Que es un router?</h3>
+<p>Es un dispositivo que dirige el trafico entre redes.</p>
+<button onclick="mostrar('inicio')">VOLVER</button>
+</section>
+
+<section id="linux" class="modulo">
+<h2>MODULO LINUX</h2>
+<p><b>pwd</b>: muestra la carpeta actual.</p>
+<p><b>ls</b>: muestra archivos.</p>
+<p><b>cd</b>: cambia de carpeta.</p>
+<p><b>mkdir</b>: crea una carpeta.</p>
+<p><b>cat</b>: muestra archivos de texto.</p>
+<p><b>whoami</b>: muestra el usuario actual.</p>
+<button onclick="mostrar('inicio')">VOLVER</button>
+</section>
+
+<section id="seguridad" class="modulo">
+<h2>MODULO DE SEGURIDAD</h2>
+<p>Consejos para proteger tus dispositivos:</p>
+<ul>
+<li>Usa contraseñas unicas.</li>
+<li>Activa la verificacion en dos pasos.</li>
+<li>Mantén el telefono actualizado.</li>
+<li>No abras enlaces sospechosos.</li>
+<li>Revisa los permisos de aplicaciones.</li>
+</ul>
+<button onclick="mostrar('inicio')">VOLVER</button>
+</section>
+
+<section id="terminal" class="modulo">
+<h2>TERMINAL SIMULADA</h2>
+<div class="terminal" id="salida">ZERO LAB TERMINAL<br>Escribe help</div>
+<input id="comando" placeholder="Escribe un comando">
+<button onclick="ejecutar()">EJECUTAR</button>
+<button onclick="mostrar('inicio')">VOLVER</button>
+</section>
+
+<footer><center>ZERO LAB | PROYECTO EDUCATIVO</center></footer>
+
+<script>
+function mostrar(id){
+document.querySelectorAll('.modulo').forEach(x=>x.style.display='none');
+document.getElementById('inicio').style.display=id==='inicio'?'block':'none';
+if(id!=='inicio')document.getElementById(id).style.display='block';
+}
+
+function ejecutar(){
+const entrada=document.getElementById('comando');
+const salida=document.getElementById('salida');
+const c=entrada.value.trim().toLowerCase();
+const respuestas={
+help:'Comandos: help, info, redes, linux, seguridad, clear',
+info:'ZERO LAB es un laboratorio educativo.',
+redes:'Las redes permiten comunicar dispositivos.',
+linux:'Linux es un sistema operativo.',
+seguridad:'Protege tus cuentas y dispositivos.'
+};
+if(c==='clear'){
+salida.textContent='ZERO LAB TERMINAL';
+}else{
+const linea=document.createElement('div');
+linea.textContent='> '+c;
+salida.appendChild(linea);
+const respuesta=document.createElement('div');
+respuesta.textContent=respuestas[c]||'Comando desconocido. Escribe help.';
+salida.appendChild(respuesta);
+}
+entrada.value='';
+}
+</script>
+</body>
+</html>
